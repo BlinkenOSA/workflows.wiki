@@ -20,8 +20,28 @@ AAC is the codec most often used for audio streams within an .mp4 container.
 
 * `-strict -2`
 
-It's for "The encoder 'aac' is experimental but experimental codecs are not enabled" error hadling.
+It's for "The encoder 'aac' is experimental but experimental codecs are not enabled" error handling.
 It is very important where the -strict -2 is added, it should be just before the last argument!
+
+
+***
+
+## By using this command we create video contents for web:
+`ffmpeg -i input.mp4 -ar 44100 -c:v libx264 -b:v 2M -maxrate 2M -bufsize 1M -movflags +faststart output.mp4`
+
+The explanations of these command arguments are the following:
+
+* `-ar 44100`
+
+Sets the audio sampling rate to 441000 Hz.
+
+* `-c:v libx264 -b:v 2M -maxrate 2M -bufsize 1M`
+
+Sets the average video bitrate to maximum 2MB.
+
+* `-movflags +faststart`
+
+For making a video playable under HTML5.
 
 _**sources:**_
 1. [amiaopensource](https://amiaopensource.github.io/ffmprovisr/#transcode_h264)
